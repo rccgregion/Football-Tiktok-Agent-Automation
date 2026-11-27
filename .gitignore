@@ -1,0 +1,60 @@
+# --- secrets (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+config.yaml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# --- Node / tooling scratch ---
+node_modules/
+.npm/
+.playwright-cli/
+.cache/
+tmp/
+*.log
+
+# --- generated runtime data / caches ---
+data/cache/
+data/*.sqlite
+data/*.sqlite-wal
+data/*.db
+data/*.tmp
+data/corrections_memory.json
+data/phase2_demo*.json
+data/fact_sheet.key
+data/analytics/*.csv
+!data/analytics/.gitkeep
+models/
+models.lock.local
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# --- bulk generated artifacts ---
+output/*
+!output/samples/
+!output/samples/**
+!output/.gitkeep
+.captures/
+.rea/
+
+# --- agent skills are DELIBERATELY COMMITTED ---
+# NOTE: nothing above ignores .claude/ — project-level skills stay in Git.

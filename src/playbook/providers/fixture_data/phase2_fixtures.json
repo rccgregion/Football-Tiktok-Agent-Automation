@@ -1,0 +1,229 @@
+{
+  "_notice": "SYNTHETIC offline test data. Names resemble real footballers but every score, number, position and result below is invented for tests. NEVER present this as real football fact. Production uses openfootball (CC0) + allowlisted feeds.",
+  "_relative_dates": "published_at values like now-2h are resolved against the demo clock so fixtures never go stale",
+
+  "snapshot": {
+    "snapshot_id": "fixture-pl-2026w46",
+    "league": "PL",
+    "retrieved_at": "2026-11-17T06:00:00Z",
+    "sources": [
+      {
+        "url": "https://data.openfootball.local/2025-26/en.1.json",
+        "title": "OpenFootball Premier League 2025/26 (synthetic fixture)",
+        "publisher": "openfootball (fixture)",
+        "source_type": "dataset",
+        "trust": 0.9,
+        "retrieved_at": "2026-11-17T06:00:00Z"
+      },
+      {
+        "url": "https://lineups.openfootball.local/2025-26/en.1-full.json",
+        "title": "OpenFootball lineups (synthetic fixture)",
+        "publisher": "openfootball (fixture)",
+        "source_type": "dataset",
+        "trust": 0.85,
+        "retrieved_at": "2026-11-17T06:00:00Z"
+      }
+    ],
+    "teams": {
+      "arsenal": {
+        "name": "Arsenal",
+        "manager": "Mikel Arteta",
+        "league_position": 1,
+        "last_result": "2026-11-08 W 2-0 vs Manchester City",
+        "updated_at": "2026-11-17T06:00:00Z"
+      },
+      "chelsea": {
+        "name": "Chelsea",
+        "manager": "Enzo Maresca",
+        "league_position": 4,
+        "last_result": "2026-11-08 W 2-0 vs Manchester City",
+        "updated_at": "2026-11-17T06:00:00Z"
+      },
+      "manchester city": {
+        "name": "Manchester City",
+        "manager": "Pep Guardiola",
+        "league_position": 2,
+        "last_result": "2026-11-08 L 0-2 vs Chelsea",
+        "updated_at": "2026-11-17T06:00:00Z"
+      }
+    },
+    "players": {
+      "bukayo saka": {
+        "name": "Bukayo Saka", "club": "Arsenal", "shirt_number": 7,
+        "league": "PL", "updated_at": "2026-11-08T20:00:00Z"
+      },
+      "declan rice": {
+        "name": "Declan Rice", "club": "Arsenal", "shirt_number": 41,
+        "league": "PL", "updated_at": "2026-11-08T20:00:00Z"
+      },
+      "cole palmer": {
+        "name": "Cole Palmer", "club": "Chelsea", "shirt_number": 10,
+        "league": "PL", "updated_at": "2026-11-08T20:00:00Z"
+      },
+      "erling haaland": {
+        "name": "Erling Haaland", "club": "Manchester City", "shirt_number": 9,
+        "league": "PL", "updated_at": "2026-11-08T20:00:00Z"
+      }
+    },
+    "transfers": {
+      "bukayo saka": {
+        "player": "Bukayo Saka", "status": "none", "reported_at": "2026-11-17T06:00:00Z"
+      },
+      "cole palmer": {
+        "player": "Cole Palmer", "status": "none", "reported_at": "2026-11-17T06:00:00Z"
+      }
+    },
+    "standings": [
+      {"position": 1, "team": "Arsenal", "played": 11, "points": 28},
+      {"position": 2, "team": "Manchester City", "played": 11, "points": 24},
+      {"position": 4, "team": "Chelsea", "played": 11, "points": 20}
+    ],
+    "matches": [
+      {"date": "2026-11-08", "team1": "Arsenal", "team2": "Manchester City", "score": [2, 0], "round": "11"},
+      {"date": "2026-11-08", "team1": "Chelsea", "team2": "Manchester City", "score": [2, 0], "round": "11"},
+      {"date": "2026-11-01", "team1": "Chelsea", "team2": "Arsenal", "score": [1, 1], "round": "10"}
+    ]
+  },
+
+  "raw_stories": [
+    {
+      "headline": "Official: Arsenal confirmed Bukayo Saka contract extension",
+      "summary": "Arsenal announced a new deal. Structured squad data lists Saka at Arsenal, number 7, with the club top of the table.",
+      "url": "https://www.arsenal.com/news/saka-extension-fixture",
+      "published_at": "now-2h",
+      "publisher": "arsenal.com (fixture)",
+      "source_type": "official",
+      "trust": 0.95,
+      "league": "PL",
+      "confidence": "OFFICIAL",
+      "entities": [
+        {"name": "Bukayo Saka", "kind": "player"},
+        {"name": "Arsenal", "kind": "club"}
+      ],
+      "claims": [
+        {"claim_type": "player_club", "entity": "Bukayo Saka", "value": "Arsenal", "statement": "Bukayo Saka is an Arsenal player"},
+        {"claim_type": "shirt_number", "entity": "Bukayo Saka", "value": "7", "statement": "Bukayo Saka wears number 7"},
+        {"claim_type": "league_position", "entity": "Arsenal", "value": "1", "statement": "Arsenal sit top of the Premier League"}
+      ]
+    },
+    {
+      "_fixture_note": "INTENTIONALLY WRONG: a stale-club claim. Verification must reject with stale_club_error.",
+      "headline": "Bukayo Saka of Chelsea named in starting XI",
+      "summary": "A cached, out-of-date feed still lists Saka at his old club.",
+      "url": "https://bad-fixture.local/stale-saka",
+      "published_at": "now-3h",
+      "publisher": "bad-fixture.local (synthetic stale feed)",
+      "source_type": "web",
+      "trust": 0.4,
+      "league": "PL",
+      "confidence": "CONFIRMED",
+      "entities": [{"name": "Bukayo Saka", "kind": "player"}],
+      "claims": [
+        {"claim_type": "player_club", "entity": "Bukayo Saka", "value": "Chelsea", "statement": "Bukayo Saka plays for Chelsea"}
+      ]
+    },
+    {
+      "headline": "Cole Palmer scores twice as Chelsea beat Manchester City",
+      "summary": "Match recap with a scoreline and a last-result claim.",
+      "url": "https://www.bbc.com/sport/football/articles/palmer-fixture",
+      "published_at": "now-4h",
+      "publisher": "BBC Sport (fixture)",
+      "source_type": "web",
+      "trust": 0.85,
+      "league": "PL",
+      "confidence": "CONFIRMED",
+      "entities": [
+        {"name": "Cole Palmer", "kind": "player"},
+        {"name": "Chelsea", "kind": "club"}
+      ],
+      "claims": [
+        {"claim_type": "player_club", "entity": "Cole Palmer", "value": "Chelsea", "statement": "Cole Palmer plays for Chelsea"},
+        {"claim_type": "score", "entity": "Chelsea", "value": "2-0", "statement": "Chelsea won 2-0"},
+        {"claim_type": "last_result", "entity": "Chelsea", "value": "W 2-0 vs Manchester City", "statement": "Chelsea's last result was a 2-0 win"}
+      ]
+    },
+    {
+      "headline": "Reports say Arsenal are linked with a January move for Cole Palmer",
+      "summary": "Unconfirmed transfer talk. Must stay labelled as a rumour, never a fact.",
+      "url": "https://rumours-fixture.local/palmer-link",
+      "published_at": "now-1h",
+      "publisher": "rumours-fixture.local (synthetic)",
+      "source_type": "web",
+      "trust": 0.35,
+      "league": "PL",
+      "confidence": "RUMOUR",
+      "entities": [{"name": "Cole Palmer", "kind": "player"}],
+      "claims": [
+        {"claim_type": "transfer_status", "entity": "Cole Palmer", "value": "Arsenal", "statement": "Cole Palmer is joining Arsenal"}
+      ]
+    },
+    {
+      "headline": "Mikel Arteta sets a new Premier League points record",
+      "summary": "Tactical and statistical review with one unverifiable vibe claim that must be omitted.",
+      "url": "https://www.theguardian.com/football/arteta-fixture",
+      "published_at": "now-5h",
+      "publisher": "The Guardian (fixture)",
+      "source_type": "web",
+      "trust": 0.85,
+      "league": "PL",
+      "confidence": "REPORTED",
+      "entities": [{"name": "Arsenal", "kind": "club"}, {"name": "Mikel Arteta", "kind": "manager"}],
+      "claims": [
+        {"claim_type": "manager", "entity": "Arsenal", "value": "Mikel Arteta", "statement": "Mikel Arteta manages Arsenal"},
+        {"claim_type": "league_position", "entity": "Arsenal", "value": "1", "statement": "Arsenal are 1st"},
+        {"claim_type": "stat", "entity": "Arsenal", "value": "28", "statement": "Arsenal have 28 points"},
+        {"claim_type": "other", "entity": "Arsenal", "value": "electric atmosphere", "statement": "The atmosphere at the ground was electric"}
+      ]
+    },
+    {
+      "headline": "Erling Haaland shirt number confirmed as 9",
+      "summary": "Squad-number explainer.",
+      "url": "https://www.espn.com/football/story/haaland-fixture",
+      "published_at": "now-3h",
+      "publisher": "ESPN (fixture)",
+      "source_type": "web",
+      "trust": 0.8,
+      "league": "PL",
+      "confidence": "REPORTED",
+      "entities": [{"name": "Erling Haaland", "kind": "player"}],
+      "claims": [
+        {"claim_type": "shirt_number", "entity": "Erling Haaland", "value": "9", "statement": "Erling Haaland wears number 9"}
+      ]
+    },
+    {
+      "_fixture_note": "INTENTIONALLY WRONG: league position contradicts the standings.",
+      "headline": "Arsenal sit 4th in the table after the weekend",
+      "summary": "A stale table from an earlier week.",
+      "url": "https://bad-fixture.local/stale-table",
+      "published_at": "now-7h",
+      "publisher": "bad-fixture.local (synthetic stale feed)",
+      "source_type": "web",
+      "trust": 0.4,
+      "league": "PL",
+      "confidence": "REPORTED",
+      "entities": [{"name": "Arsenal", "kind": "club"}],
+      "claims": [
+        {"claim_type": "league_position", "entity": "Arsenal", "value": "4", "statement": "Arsenal are 4th in the table"}
+      ]
+    },
+    {
+      "_fixture_note": "STALE ITEM: 5 days old, must be discarded by the freshness cap.",
+      "headline": "Transfer deadline day recap from last week",
+      "summary": "Old news that should never be republished.",
+      "url": "https://news-fixture.local/deadline-day-old",
+      "published_at": "now-5d",
+      "publisher": "news-fixture.local (synthetic)",
+      "source_type": "web",
+      "trust": 0.6,
+      "league": "PL",
+      "confidence": "REPORTED",
+      "entities": [],
+      "claims": []
+    }
+  ],
+
+  "search_hits": [
+    {"title": "Arsenal squad list (synthetic)", "url": "https://data.openfootball.local/2025-26/en.1-full.json", "snippet": "Lineups and squad numbers", "engine": "fixture"},
+    {"title": "Premier League table (synthetic)", "url": "https://data.openfootball.local/2025-26/en.1.json", "snippet": "Standings", "engine": "fixture"}
+  ]
+}

@@ -1,0 +1,420 @@
+# The Playbook — example configuration (NO SECRETS)
+# Copy to config.yaml and fill in. Secrets come from environment variables (.env, never committed).
+# All values below are illustrative defaults for the Phase 2+ implementation.
+#
+# Phase 2 owner decisions (2026-11-17), reflected below:
+#   * hardware: single 8 GB VRAM GPU profile (gpu_8g)
+#   * NO API keys — open-source / CC0 data sources only
+#   * ingest the top-5 European leagues + UEFA Champions League first
+#   * publishing stays package_only
+#   * cloud GPU burst provider choice DEFERRED to Phase 3
+# The offline demo (playbook demo) needs no network at all: it uses the
+# synthetic fixtures in src/playbook/providers/fixture_data/phase2_fixtures.json.
+
+version: 1
+project:
+  name: "The Playbook"
+  timezone: "Africa/Lagos"          # owner's local timezone (UTC+1)
+  output_root: "output"
+  data_root: "data"
+  dry_run: false
+  kill_switch: false                # true = stop all scheduling immediately
+  log_level: "INFO"
+  log_format: "json"
+
+# ---------------------------------------------------------------------------
+# Scheduling and content calendar
+# ---------------------------------------------------------------------------
+schedule:
+  research_interval_minutes: 30
+  production_batches_per_day: 4     # configurable 3-6
+  posting_windows_local:
+    - "07:30-09:00"
+    - "12:00-13:30"
+    - "18:00-20:00"
+    - "21:00-22:30"
+  max_posts_per_day: 6
+  weekly_insights_day: "monday"
+  weekly_insights_hour_local: "08:00"
+
+pillars:
+  - id: breaking_news_transfers
+    weight: 1.0
+    daily_cap: 2
+    staleness_hours: 6             # breaking news goes stale fast
+  - id: post_match_review
+    weight: 1.0
+    daily_cap: 2
+    staleness_hours: 24
+  - id: preview
+    weight: 0.9
+    daily_cap: 1
+    staleness_hours: 24
+  - id: tables_stats
+    weight: 0.9
+    daily_cap: 1
+    staleness_hours: 24
+  - id: tactical_analysis
+    weight: 0.8
+    daily_cap: 1
+    staleness_hours: 48
+  - id: debates_rankings
+    weight: 0.8
+    daily_cap: 1
+    staleness_hours: 48
+  - id: history_facts
+    weight: 0.7
+    daily_cap: 1
+    staleness_hours: 168
+  - id: rumours
+    weight: 0.5
+    daily_cap: 1
+    staleness_hours: 6
+    label_required: "reports say"  # rumours must always be phrased this way
+  - id: nigerian_african_football
+    weight: 1.2
+    daily_cap: 2
+    staleness_hours: 24
+  - id: international_football
+    weight: 1.0
+    daily_cap: 2
+    staleness_hours: 24
+
+caps:
+  default_news_staleness_hours: 24
+  default_breaking_staleness_hours: 6
+  max_per_league_per_day: 2
+  max_same_headline_per_days: 7
+  min_sources_for_official: 1
+  min_sources_for_confirmed: 2
+  min_sources_for_reported: 2
+  require_two_independent_sources: true
+
+# ---------------------------------------------------------------------------
+# Leagues and sources. Add a league by adding one block here + an adapter.
+#
+# Phase 2 scope = top-5 Europe + UCL. Everything else is present but disabled
+# until a verified, licence-clean source is added. Structure (not news feeds)
+# comes from openfootball/football.json (CC0-1.0, NO API KEY).
+# rss: [] deliberately means "no feed allowlisted yet" — never scrape a site
+# whose terms forbid it. The offline demo injects a synthetic feed URL.
+# ---------------------------------------------------------------------------
+leagues:
+  - id: PL
+    display_name: "Premier League"
+    enabled: true
+    structured_provider: openfootball
+    provider_competition_code: "PL"
+    openfootball_file: "en.1.json"
+    rss: []
+  - id: PD
+    display_name: "La Liga"
+    enabled: true
+    structured_provider: openfootball
+    provider_competition_code: "PD"
+    openfootball_file: "es.1.json"
+    rss: []
+  - id: SA
+    display_name: "Serie A"
+    enabled: true
+    structured_provider: openfootball
+    provider_competition_code: "SA"
+    openfootball_file: "it.1.json"
+    rss: []
+  - id: BL1
+    display_name: "Bundesliga"
+    enabled: true
+    structured_provider: openfootball
+    provider_competition_code: "BL1"
+    openfootball_file: "de.1.json"
+    rss: []
+  - id: FL1
+    display_name: "Ligue 1"
+    enabled: true
+    structured_provider: openfootball
+    provider_competition_code: "FL1"
+    openfootball_file: "fr.1.json"
+    rss: []
+  - id: CL
+    display_name: "UEFA Champions League"
+    enabled: true
+    structured_provider: null                     # no verified key-free structure yet
+    rss: []
+    note: "UCL ingested first per owner decision, but structured checks stay OFF until a CC0 source exists. Unverifiable claims are OMITTED."
+  # --- Deferred: enable only after a verified key-free structured source ---
+  - id: SUPER_LIG
+    display_name: "Turkish Super Lig"
+    enabled: false
+    structured_provider: openfootball            # tr.1.json exists (CC0)
+    openfootball_file: "tr.1.json"
+    rss: []
+    note: "openfootball tr.1.json verified present; enable after top-5 + UCL stabilise."
+  - id: NPFL
+    display_name: "Nigeria Professional Football League"
+    enabled: false
+    structured_provider: null
+    rss: []
+    note: "No verified CC0 structured source yet — stories stay UNVERIFIED until one is added."
+  - id: SUPER_EAGLES
+    display_name: "Nigeria national team"
+    enabled: false
+    structured_provider: null
+    rss: []
+  - id: AFCON
+    display_name: "Africa Cup of Nations"
+    enabled: false
+    structured_provider: null
+    rss: []
+  - id: WCQ
+    display_name: "World Cup qualifiers / friendlies"
+    enabled: false
+    structured_provider: null
+    rss: []
+
+sources:
+  football_data_org:
+    enabled: false                                # OWNER DECISION: no API keys
+    type: structured_api
+    base_url: "https://api.football-data.org/v4"
+    api_key_env: FOOTBALL_DATA_TOKEN       # free tier ~10 req/min, 12 competitions
+    rate_limit_per_minute: 10
+    cache_ttl_minutes: 30
+    trust: 0.95
+    attribution: "football-data.org"
+    note: "Optional provider, implemented but OFF. Enable only with FOOTBALL_DATA_TOKEN; never required."
+  openfootball:
+    enabled: true
+    type: dataset
+    url: "https://github.com/openfootball/football.json"
+    licence: "CC0-1.0"
+    refresh_daily_utc: "05:00"
+    trust: 0.85
+    note: "Phase 2 default structured source. -full.json lineups (PL/BL1) also give player -> current club."
+  wikidata:
+    enabled: true
+    type: entity_graph
+    url: "https://www.wikidata.org"
+    licence: "CC0-1.0"
+    trust: 0.7
+    note: "Entity resolution only — never a source of current club/manager/shirt number."
+  searxng:
+    enabled: true
+    type: search
+    base_url: "http://searxng:8080"        # separate AGPL-3.0 Docker service
+    licence: "AGPL-3.0"
+    result_limit: 8
+    trust: 0.6
+  crawl4ai:
+    enabled: true
+    type: extractor
+    base_url: "http://crawl4ai:11235"      # Apache-2.0, self-hosted
+    licence: "Apache-2.0"
+  trafilatura:
+    enabled: true
+    type: extractor_fallback
+    licence: "Apache-2.0"
+  rss:
+    enabled: true
+    type: feed
+    parser: "feedparser"
+    licence: "BSD-style (verify before redistribution)"
+    allowlist_only: true                  # never scrape sites whose terms forbid it
+    feeds: []                             # populated from leagues[].rss
+
+# ---------------------------------------------------------------------------
+# Verification / corrections memory
+# ---------------------------------------------------------------------------
+verification:
+  fact_sheet_signing: true
+  signing_key_env: FACT_SHEET_SIGNING_KEY
+  verify_fields: [current_club, shirt_number, manager, league_position, last_result, transfer_status]
+  corrections_memory_path: "data/corrections_memory.json"
+  inject_corrections_into: [research, verification, copywriter, visual_director, qa]
+  on_correction: "quarantine_and_rerun"
+  reject_unverifiable_claims: true
+  rumour_labels: ["reports say", "reportedly", "unconfirmed"]
+
+# ---------------------------------------------------------------------------
+# Brand kit, layout and copy
+# ---------------------------------------------------------------------------
+brand:
+  handle: "@your_handle"
+  watermark_text: "@your_handle"
+  primary_colour: "#0B3D2E"
+  accent_colour: "#F5C518"
+  text_colour: "#FFFFFF"
+  font_regular: "assets/fonts/Inter-Regular.ttf"
+  font_bold: "assets/fonts/Inter-Bold.ttf"
+  logo_path: "assets/brand/logo.png"
+  # Do not use club badges or player likenesses without rights.
+  allow_club_logos: false
+  allow_player_likenesses: false
+
+layout:
+  poster_size: [1080, 1920]
+  poster_4k_size: [2160, 3840]
+  tiktok_safe_zone:
+    top_px: 250
+    bottom_px: 420
+    left_px: 90
+    right_px: 180
+  carousel_slides_min: 3
+  carousel_slides_max: 6
+  min_contrast_ratio: 4.5
+  reserved_text_zones: ["headline", "subhead", "stat_block", "footer"]
+  # Image prompts must NEVER ask for readable text, names, scores, logos or numbers.
+  forbid_text_in_art: true
+
+copy:
+  hook_variants: 2
+  hook_max_seconds: 2
+  hashtags_min: 5
+  hashtags_max: 8
+  voiceover_seconds_min: 20
+  voiceover_seconds_max: 45
+  caption_max_chars: 2200
+  rumour_phrasing: "reports say"
+  include_comment_question: true
+  language: "en-GB"                       # set en-NG for a Nigerian English variant
+
+# ---------------------------------------------------------------------------
+# Model selection (exact revisions + checksums live in models.lock)
+# Every entry must be on the commercial-use allow-list in docs/MODEL_LICENSES.md
+# ---------------------------------------------------------------------------
+models:
+  llm:
+    id: "Qwen/Qwen3-8B"
+    runtime: "ollama"                   # ollama | vllm | llama.cpp
+    quantisation: "Q4_K_M"
+    json_mode: true
+  llm_fallback:
+    id: "Qwen/Qwen3-4B"
+    runtime: "llama.cpp"
+    quantisation: "Q4_K_M"
+  embeddings:
+    id: "BAAI/bge-small-en-v1.5"
+    vector_store: "sqlite-vec"
+  image:
+    id: "black-forest-labs/FLUX.1-schnell"
+    runner: "diffusers"                 # diffusers preferred; ComfyUI is GPL-3.0
+    steps: 4
+    artwork_only: true
+  upscale:
+    id: "Real-ESRGAN"
+    enabled: false                      # weights licence must be verified first
+  ocr:
+    id: "tesseract"                     # or paddleocr
+  asr:
+    id: "faster-whisper-small"
+    word_timestamps: "whisperx"
+  tts:
+    id: "hexgrad/Kokoro-82M-v1.0"
+    voice: "af_heart"                   # stock voice only; never clone real people
+    speed: 1.0
+  tts_fallback:
+    id: "rhasspy/piper"
+    enabled: false                      # verify fork + voice licences first
+  video_broll:
+    id: "Wan-AI/Wan2.1-T2V-1.3B"
+    enabled: false                      # needs >=8 GB VRAM or cloud burst
+    max_clip_seconds: 5
+    allow_real_people: false
+  avatar:
+    id: "MuseTalk-v1.5"
+    enabled: false                      # Phase 7 only, after licence audit
+    presenters: ["fictional_presenter_a", "fictional_presenter_b"]
+    allow_real_person_lookalikes: false
+  motion_graphics:
+    id: "hyperframes"
+    licence: "Apache-2.0"
+
+# ---------------------------------------------------------------------------
+# Hardware, cost tracking, cloud GPU burst
+# ---------------------------------------------------------------------------
+hardware:
+  profile: "gpu_8g"                  # OWNER DECISION: single 8 GB VRAM GPU
+                                      # auto | cpu_dev | gpu_8g | gpu_16g | gpu_24g_plus | cloud_burst
+  gpu_hourly_rate: null               # set to your provider's rate for cost reports
+  max_gpu_seconds_per_job: 1800
+  daily_gpu_budget_hours: 4.0
+  track_cost_per_post: true
+  cloud_burst:
+    enabled: false                    # provider choice DEFERRED to Phase 3
+    provider: "runpod"                # runpod | vast | modal | kaggle_batch | colab_batch
+    api_key_env: BURST_PROVIDER_KEY
+    region: "auto"
+    callback_url_env: BURST_CALLBACK_URL
+
+# ---------------------------------------------------------------------------
+# Video / audio output
+# ---------------------------------------------------------------------------
+video:
+  format: "voiceover"                 # voiceover | studio (studio = Phase 7)
+  width: 1080
+  height: 1920
+  fps: 30
+  duration_seconds_min: 15
+  duration_seconds_max: 60
+  codec: "h264"
+  container: "mp4"
+  music_bed: "assets/audio/royalty_free_bed.wav"
+  music_volume_db: -18
+  cover_frame: true
+  caption_free_master: true
+  captions: "word_level"
+
+# ---------------------------------------------------------------------------
+# QA and compliance — final gate
+# ---------------------------------------------------------------------------
+qa:
+  mode: "pass_fix_reject"             # one automatic repair only
+  ocr_compare_intended_text: true
+  check_unverified_claims: true
+  check_rumour_labels: true
+  check_defamation: true
+  check_hate_abuse: true
+  check_copyrighted_match_footage: true
+  check_logos_and_likenesses: true
+  flag_for_human_review: true
+  ai_generated: true                  # never set false
+  tiktok_is_aigc: true                # never strip or evade the label
+
+# ---------------------------------------------------------------------------
+# Publishing
+# ---------------------------------------------------------------------------
+publishing:
+  mode: "package_only"                # package_only | queue_for_approval | auto_publish
+  daily_index: true
+  daily_csv: true
+  thumbnails: true
+  tiktok:
+    # AUTO_PUBLISH IS DISABLED UNTIL THE APP IS REGISTERED AND AUDITED.
+    # Unaudited Content Posting API clients are forced to private visibility.
+    enabled: false
+    client_key_env: TIKTOK_CLIENT_KEY
+    client_secret_env: TIKTOK_CLIENT_SECRET
+    scopes: ["video.publish", "video.upload", "user.info.basic", "video.list"]
+    base_url: "https://open.tiktokapis.com"
+    post_mode: "upload_to_inbox"      # human-in-the-loop draft, not direct post
+    is_aigc: true
+    audit_passed: false
+    rate_limit_per_minute: 6
+
+# ---------------------------------------------------------------------------
+# Analytics (Phase 8)
+# ---------------------------------------------------------------------------
+analytics:
+  enabled: false
+  import_dir: "data/analytics"
+  metrics: [views, watch_time, likes, shares, comments, follows]
+  weight_update_interval_days: 7
+  insights_output: "output/weekly"
+
+# ---------------------------------------------------------------------------
+# Dashboard (Phase 6)
+# ---------------------------------------------------------------------------
+dashboard:
+  enabled: false
+  host: "0.0.0.0"
+  port: 8000
+  show: [queue, rejections, gpu_usage, package_status, cost_per_post]

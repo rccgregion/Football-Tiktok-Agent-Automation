@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-17",
+  "policy": {
+    "commercial_use_only": true,
+    "no_weights_downloaded_yet": true,
+    "pin_exact_revisions": true,
+    "verify_sha256_before_use": true,
+    "note": "Phase 2 downloads NO weights. A model may enter production only after its exact revision and SHA-256 are filled in and verified by src/playbook/models_lock.py. Never float to @latest."
+  },
+  "models": [
+    {
+      "id": "Qwen/Qwen3-8B",
+      "category": "llm",
+      "revision": null,
+      "source_url": "https://huggingface.co/Qwen/Qwen3-8B",
+      "licence": "Apache-2.0",
+      "commercial_use": true,
+      "sha256": null,
+      "checksum_status": "pending_before_first_download",
+      "min_vram_gb": 8,
+      "runtime": "ollama | vllm | llama.cpp",
+      "notes": "Default local JSON-mode LLM. No memory facts; retrieval only."
+    },
+    {
+      "id": "Qwen/Qwen3-4B",
+      "category": "llm_fallback",
+      "revision": null,
+      "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
+      "licence": "Apache-2.0",
+      "commercial_use": true,
+      "sha256": null,
+      "checksum_status": "pending_before_first_download",
+      "min_vram_gb": 4,
+      "runtime": "llama.cpp",
+      "notes": "CPU-friendly fallback."
+    },
+    {
+      "id": "BAAI/bge-m3",
+      "category": "embeddings",
+      "revision": null,
+      "source_url": "https://huggingface.co/BAAI/bge-m3",
+      "licence": "MIT",
+      "commercial_use": true,
+      "sha256": null,
+      "checksum_status": "pending_before_first_download",
+      "min_vram_gb": 0,
+      "runtime": "sentence-transformers",
+      "notes": "Multilingual dense+sparse embeddings for dedupe (Phase 3+)."
+    },
+    {
+      "id": "black-forest-labs/FLUX.1-schnell",
+      "category": "image",
+      "revision": null,
+      "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "licence": "Apache-2.0",
+      "commercial_use": true,
+      "sha256": null,
+      "checksum_status": "pending_before_first_download",
+      "min_vram_gb": 8,
+      "runtime": "diffusers",
+      "notes": "Artwork ONLY. Never ask it to render text, names, scores or logos."
+    },
+    {
+      "id": "hexgrad/Kokoro-82M-v1.0",
+      "category": "tts",
+      "revision": "v1.0",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "licence": "Apache-2.0",
+      "commercial_use": true,
+      "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+      "checksum_status": "published_upstream_verify_at_download",
+      "min_vram_gb": 0,
+      "runtime": "kokoro",
+      "notes": "Stock voices only; never clone a real person. SHA-256 recorded from the model card during Phase 1 research and must still be re-verified on the exact downloaded file."
+    },
+    {
+      "id": "Wan-AI/Wan2.1-T2V-1.3B",
+      "category": "video_broll",
+      "revision": null,
+      "source_url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+      "licence": "Apache-2.0",
+      "commercial_use": true,
+      "sha256": null,
+      "checksum_status": "pending_before_first_download",
+      "min_vram_gb": 8,
+      "runtime": "diffusers",
+      "notes": "Optional synthetic b-roll. Never real match footage or real-person likeness."
+    },
+    {
+      "id": "faster-whisper-small",
+      "category": "asr",
+      "revision": null,
+      "source_url": "https://huggingface.co/Systran/faster-whisper-small",
+      "licence": "MIT",
+      "commercial_use": true,
+      "sha256": null,
+      "checksum_status": "pending_before_first_download",
+      "min_vram_gb": 0,
+      "runtime": "faster-whisper",
+      "notes": "Word-level caption timing (with WhisperX)."
+    }
+  ],
+  "excluded": [
+    {"id": "black-forest-labs/FLUX.1-dev", "reason": "FLUX.1 dev licence is non-commercial"},
+    {"id": "coqui/XTTS", "reason": "Coqui XTTS is MPL / non-commercial-only weights"},
+    {"id": "F5-TTS weights", "reason": "weights licence not commercial-use clear"},
+    {"id": "mistralai/Voxtral", "reason": "licence restrictions; excluded"},
+    {"id": "fishaudio/fish-speech", "reason": "non-commercial / restricted"},
+    {"id": "Wav2Lip OSS", "reason": "licence + likeness concerns"},
+    {"id": "OpenTalker/SadTalker", "reason": "Basel Face Model non-commercial restriction for production"},
+    {"id": "ComfyUI (bundled)", "reason": "GPL-3.0: arm's-length service only, never copied into this repo"},
+    {"id": "SearXNG (bundled)", "reason": "AGPL-3.0: self-hosted unmodified service only"}
+  ]
+}

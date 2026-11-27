@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playbook"
+version = "0.2.0"
+description = "The Playbook — verified football content agent system (Phase 2: data layer, Research, Verification)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic>=2.7,<3",
+  "PyYAML>=6.0",
+  "httpx>=0.27",
+  "feedparser>=6.0",
+  "python-dateutil>=2.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+extract = ["trafilatura>=1.6"]
+
+[project.scripts]
+playbook = "playbook.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"playbook.providers.fixture_data" = ["*.json"]
+"playbook.agents.prompts" = ["*.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
